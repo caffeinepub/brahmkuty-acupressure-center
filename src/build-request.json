@@ -1,30 +1,74 @@
 {
   "kind": "build_request",
-  "title": "No additional changes requested (therapy image already added)",
-  "priority": "normal",
-  "requirements": [],
+  "title": "Restore published app access and add in-site “copy/open website link” help",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Ensure the Brahmkuty Acupressure Center app is published/restored so that opening https://brahmkuty-acupressure-center.caffeine.xyz/ loads the Brahmkuty Acupressure Center website (not the generic Caffeine homepage).",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "msg-22"
+        ],
+        "quotes": [
+          "Publish or restore app her with coffin page open"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting https://brahmkuty-acupressure-center.caffeine.xyz/ in a fresh browser session loads the Brahmkuty Acupressure Center React app UI (header + hero section), not the generic Caffeine homepage",
+        "The site remains accessible after a hard refresh (no intermittent fallback to the Caffeine homepage)"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add a clearly labeled “Website Link” action in the site header that helps visitors open/copy the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ (user-facing text must be in English).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-22"
+        ],
+        "quotes": [
+          "Publish or restore app her with coffin page open"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header includes a visible action labeled in English (e.g., “Website Link”) on desktop and mobile layouts",
+        "Clicking the action offers at least one way to copy the exact URL text: https://brahmkuty-acupressure-center.caffeine.xyz/",
+        "There is also a one-click way to open the same URL in a new tab/window",
+        "All text shown to users is in English"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add a small “Troubleshooting: opens Caffeine homepage?” help block (English) in the footer that explains what to do if the wrong page opens, and repeats the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ for manual copy/open.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-22"
+        ],
+        "quotes": [
+          "Publish or restore app her with coffin page open"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The footer contains a short English help block mentioning the issue “If it opens the Caffeine homepage…” and provides the exact URL: https://brahmkuty-acupressure-center.caffeine.xyz/",
+        "The URL is displayed exactly as provided and is easy to copy (e.g., shown as plain text and/or as a clickable link)",
+        "Footer layout remains responsive and visually consistent with the existing theme"
+      ]
+    }
+  ],
   "constraints": [
-    "Do not modify files under frontend/src/components/ui (read-only Shadcn UI components).",
-    "Keep all backend logic in the single Motoko actor (backend/main.mo); add backend/migration.mo only if an upgrade requires state migration.",
-    "Use English for any user-facing text."
+    "Do not edit any files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything under frontend/src/components/ui (compose instead).",
+    "Keep all backend logic (if any is needed) within the existing single Motoko actor in backend/main.mo; add backend/migration.mo only if state schema changes."
   ],
   "nonGoals": [
-    "Adding additional therapy/wellness images beyond the already-generated and displayed image.",
-    "Changing existing contact details, owner name, or business identity content.",
-    "Adding new backend services, databases, or third-party integrations beyond the current Internet Computer canister and Internet Identity setup."
+    "Do not add new site sections beyond link/help UX requested here.",
+    "Do not change existing appointment request behavior or admin authorization rules.",
+    "Do not introduce third-party authentication beyond Internet Identity."
   ],
   "imageRequirements": {
     "required": [],
     "edits": []
-  },
-  "userProfileUpdate": {
-    "goalsToAdd": [],
-    "goalsToRemove": [],
-    "preferencesToAdd": [],
-    "preferencesToRemove": [],
-    "miscToAdd": [],
-    "miscToRemove": [],
-    "fieldsToSet": {},
-    "fieldsToDelete": []
   }
 }

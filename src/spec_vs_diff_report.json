@@ -1,42 +1,55 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-14T20:31:52.863Z",
-  "summary": "BuildRequest specifies no new requirements or changes, but the diff modifies backend logic and project state metadata, introducing new features not requested.",
-  "missing_requirements": [],
-  "hallucinated_features": [
+  "generatedAt": "2026-02-14T21:05:11.148Z",
+  "summary": "REQ-15 and REQ-16 are implemented via new reusable components added to the header and footer, providing copy/open actions and an English troubleshooting block with the canonical URL. REQ-14 (ensuring the custom caffeine.xyz subdomain reliably serves this app instead of the generic Caffeine homepage, including after hard refresh) is not evidenced by the provided diff summary.",
+  "missing_requirements": [
     {
-      "description": "Added authorization/access-control mixin and permission checks for reading/saving user profiles and viewing appointment requests.",
-      "reason": "BuildRequest states \"No additional changes requested\" and lists no requirements; authorization changes are new behavior.",
+      "id": "REQ-14",
+      "requirement": "Ensure the Brahmkuty Acupressure Center app is published/restored so that opening https://brahmkuty-acupressure-center.caffeine.xyz/ loads the Brahmkuty Acupressure Center website (not the generic Caffeine homepage), including after hard refresh.",
+      "reason": "The diff shows UI changes (header/footer link/help UX) but no deployment, routing, hosting, or publication configuration changes that would ensure the custom caffeine.xyz subdomain serves the React app rather than the generic Caffeine homepage or remains stable after hard refresh.",
       "evidence": [
-        "backend/main.mo"
+        "frontend/index.html",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/SiteFooter.tsx"
       ]
     },
     {
-      "description": "Implemented user profile storage APIs (getCallerUserProfile, getUserProfile, saveCallerUserProfile) backed by an in-canister Map.",
-      "reason": "Not requested in the BuildRequest (Requirements: none).",
+      "id": "REQ-15",
+      "requirement": "The header includes a visible action labeled in English (e.g., “Website Link”) on desktop and mobile layouts.",
+      "reason": "In the header action, the text label is wrapped in `<span className=\"hidden sm:inline\">Website Link</span>`, which hides the label on small/mobile screens; the mobile layout may therefore show only an icon without the English label.",
       "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "description": "Implemented appointment request submission and admin-only retrieval, with in-canister storage and auto-incrementing request IDs.",
-      "reason": "Not requested in the BuildRequest (also the title indicates therapy image already added and no further work needed).",
-      "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "description": "Modified project_state.json project metadata/version and existing_features listing (content changes not requested).",
-      "reason": "BuildRequest requests no changes; updating project tracking metadata is not specified.",
-      "evidence": [
-        "project_state.json"
+        "frontend/src/components/WebsiteLinkAction.tsx",
+        "frontend/src/components/SiteHeader.tsx"
       ]
     }
   ],
-  "confidence": 0.84,
+  "hallucinated_features": [
+    {
+      "description": "Backend authorization/profile/appointment request handling changes in the Motoko actor.",
+      "reason": "The BuildRequest focuses on restoring published app access and adding in-site copy/open link help UX; it explicitly lists non-goals about not changing appointment request behavior or admin authorization rules, yet backend/main.mo is modified with authorization checks and request handling logic shown in the diff summary.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer Caffeine.ai attribution link with UTM tracking based on window.location.hostname.",
+      "reason": "Not requested by REQ-14/15/16; the BuildRequest only asks for a troubleshooting help block in the footer.",
+      "evidence": [
+        "frontend/src/components/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.68,
   "changed_files": [
     "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/components/SiteFooter.tsx",
+    "frontend/src/components/SiteHeader.tsx",
+    "frontend/src/components/TroubleshootingHelpBlock.tsx",
+    "frontend/src/components/WebsiteLinkAction.tsx",
+    "frontend/src/content/siteContent.ts",
     "project_state.json"
   ]
 }

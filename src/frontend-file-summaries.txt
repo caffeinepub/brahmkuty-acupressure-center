@@ -1,10 +1,10 @@
 {
   "frontend/src/index.css": "Global styles with warm earthy wellness color palette (greens, warm neutrals) in OKLCH format for both light and dark modes, plus typography defaults.",
   "frontend/tailwind.config.js": "Tailwind configuration extended with custom fonts (Inter, Lora), wellness color tokens, enhanced spacing/shadows, and fade-in animation.",
-  "frontend/src/content/siteContent.ts": "Centralized content store containing all business information, contact details, about text, and service descriptions for easy editing.",
+  "frontend/src/content/siteContent.ts": "Centralized content store containing all business information, contact details, about text, service descriptions, and the canonical website URL (https://brahmkuty-acupressure-center.caffeine.xyz/) for easy editing and consistent reference across components.",
   "frontend/src/App.tsx": "Main application component composing header, hero, about, services, appointments, contact, admin appointments sections, and footer into a single-page layout.",
-  "frontend/src/components/SiteHeader.tsx": "Sticky header with logo, navigation menu (including Appointments and conditional admin link), mobile menu, and integrated login button.",
-  "frontend/src/components/SiteFooter.tsx": "Footer displaying business info, contact details with clickable email/phone, quick links, and Caffeine.ai attribution with UTM tracking.",
+  "frontend/src/components/SiteHeader.tsx": "Sticky header with logo, navigation menu (including Appointments and conditional admin link), WebsiteLinkAction button, mobile menu, and integrated login button for both desktop and mobile layouts.",
+  "frontend/src/components/SiteFooter.tsx": "Footer displaying troubleshooting help block, business info, contact details with clickable email/phone, quick links, and Caffeine.ai attribution with UTM tracking.",
   "frontend/src/sections/HeroSection.tsx": "Hero section with background image, business name, tagline, description, and CTA buttons with smooth scroll to contact.",
   "frontend/src/sections/AboutSection.tsx": "About section with two cards displaying mission and center information with icons and hover effects.",
   "frontend/src/sections/ServicesSection.tsx": "Services section displaying a prominent therapy-themed wellness image followed by four service cards in a responsive grid with icons, descriptions, and hover effects.",
@@ -12,5 +12,8 @@
   "frontend/src/hooks/useQueries.ts": "React Query hooks for user profiles and appointment requests, including mutations for submitting appointments and queries for fetching appointment lists with proper actor dependency handling.",
   "frontend/src/components/LoginButton.tsx": "Reusable Internet Identity login/logout button component with loading states and query cache clearing on logout.",
   "frontend/src/sections/AppointmentsSection.tsx": "Public appointment booking form section with validation, error handling, success confirmation, and form field management for name, phone, date/time, and optional notes.",
-  "frontend/src/sections/AppointmentRequestsAdminSection.tsx": "Admin-only section displaying appointment requests in a table format with access control, loading states, and error handling for unauthorized access."
+  "frontend/src/sections/AppointmentRequestsAdminSection.tsx": "Admin-only section displaying appointment requests in a table format with access control, loading states, and error handling for unauthorized access.",
+  "frontend/src/components/WebsiteLinkAction.tsx": "Reusable dropdown menu component providing copy-to-clipboard and open-in-new-tab actions for the website URL, with visual feedback for successful copy operations.",
+  "frontend/src/components/TroubleshootingHelpBlock.tsx": "Compact alert-style help block displaying troubleshooting instructions for users who encounter the Caffeine homepage, with the exact website URL and copy/open actions for easy access.",
+  "frontend/index.html": "HTML entry point with proper metadata, description, favicon reference, and root div for stable deployment at the custom caffeine.xyz domain."
 }

@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin, Heart } from 'lucide-react';
 import { siteContent } from '../content/siteContent';
+import { TroubleshootingHelpBlock } from './TroubleshootingHelpBlock';
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -10,6 +11,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t bg-muted/30">
       <div className="container py-12">
+        <div className="mb-8">
+          <TroubleshootingHelpBlock />
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Business Info */}
           <div>
@@ -84,4 +89,3 @@ export function SiteFooter() {
     </footer>
   );
 }
-

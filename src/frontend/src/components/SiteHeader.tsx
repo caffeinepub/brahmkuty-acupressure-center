@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { siteContent } from '../content/siteContent';
 import { LoginButton } from './LoginButton';
+import { WebsiteLinkAction } from './WebsiteLinkAction';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
 
 export function SiteHeader() {
@@ -47,7 +48,7 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-4">
           {allNavItems.map((item) => (
             <button
               key={item.id}
@@ -57,6 +58,7 @@ export function SiteHeader() {
               {item.label}
             </button>
           ))}
+          <WebsiteLinkAction />
           <LoginButton />
         </nav>
 
@@ -83,7 +85,8 @@ export function SiteHeader() {
                 {item.label}
               </button>
             ))}
-            <div className="px-4 py-2">
+            <div className="px-4 py-2 flex flex-col gap-2">
+              <WebsiteLinkAction />
               <LoginButton />
             </div>
           </nav>

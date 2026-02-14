@@ -1,10 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 9,
+  "projectStateVersion": 11,
   "summary": "Build a professional business website for Brahmkuty Acupressure Center with provided contact details (email, phone, address) and owner name.",
   "architectural_notes": [],
-  "known_issues": [],
-  "isFixRequest": false,
+  "known_issues": [
+    "Users report the deployed site link sometimes opens the Caffeine homepage instead of the Brahmkuty Acupressure Center website; may require publish/restore or deployment/link verification."
+  ],
+  "isFixRequest": true,
   "existing_features": [
     {
       "id": "feature-create-a-professional-multi-section-marketing-website-for-the-business-brahmkuty-acupressure-center-with-clear-navigation-and-responsive-layout-mobile-tablet-desktop",
@@ -99,6 +101,30 @@
       "title": "Update the frontend to display the newly added therapy-themed image in a prominent public section (e.g., within the Services or About section) with appropriate, accessible alt text in English.",
       "reqIds": [
         "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-brahmkuty-acupressure-center-app-is-published-restored-so-that-opening-https-brahmkuty-acupressure-center-caffeine-xyz-loads-the-brahmkuty-acupressure-center-website-not-the-generic-caffeine-homepage",
+      "title": "Ensure the Brahmkuty Acupressure Center app is published/restored so that opening https://brahmkuty-acupressure-center.caffeine.xyz/ loads the Brahmkuty Acupressure Center website (not the generic Caffeine homepage).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clearly-labeled-website-link-action-in-the-site-header-that-helps-visitors-open-copy-the-exact-website-url-https-brahmkuty-acupressure-center-caffeine-xyz-user-facing-text-must-be-in-english",
+      "title": "Add a clearly labeled “Website Link” action in the site header that helps visitors open/copy the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ (user-facing text must be in English).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-small-troubleshooting-opens-caffeine-homepage-help-block-english-in-the-footer-that-explains-what-to-do-if-the-wrong-page-opens-and-repeats-the-exact-website-url-https-brahmkuty-acupressure-center-caffeine-xyz-for-manual-copy-open",
+      "title": "Add a small “Troubleshooting: opens Caffeine homepage?” help block (English) in the footer that explains what to do if the wrong page opens, and repeats the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ for manual copy/open.",
+      "reqIds": [
+        "REQ-16"
       ],
       "version": 1
     }

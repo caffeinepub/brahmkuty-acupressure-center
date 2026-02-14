@@ -1,6 +1,90 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "No additional changes requested (therapy image already added)",
-  "requirements": []
+  "title": "Restore published app access and add in-site “copy/open website link” help",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Harden the frontend build’s root-document and static assets so the deployed site consistently loads the Brahmkuty Acupressure Center React UI at the custom caffeine.xyz domain (including after hard refresh).",
+      "acceptanceCriteria": [
+        "Visiting https://brahmkuty-acupressure-center.caffeine.xyz/ in a fresh browser session loads the Brahmkuty Acupressure Center React app UI (header + hero section), not the generic Caffeine homepage",
+        "The site remains accessible after a hard refresh (no intermittent fallback to the Caffeine homepage)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add/confirm root-document hints for stable deployment at the custom caffeine.xyz domain (e.g., ensure correct base/root metadata so asset URLs and initial document resolve consistently on refresh)."
+        },
+        {
+          "path": "frontend/public/assets/generated/brahmkuty-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at the exact path referenced by the UI so the header can always render its branding image."
+        },
+        {
+          "path": "frontend/public/assets/generated/brahmkuty-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero background asset at the exact path referenced by the UI so the hero section can always render on initial load."
+        },
+        {
+          "path": "frontend/public/assets/generated/brahmkuty-therapy.dim_1400x900.png",
+          "operation": "create",
+          "description": "Add the generated therapy image asset at the exact path referenced by the UI so dependent sections can render consistently."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add a clearly labeled “Website Link” header action that lets users copy and open the exact site URL in English on both desktop and mobile.",
+      "acceptanceCriteria": [
+        "The header includes a visible action labeled in English (e.g., “Website Link”) on desktop and mobile layouts",
+        "Clicking the action offers at least one way to copy the exact URL text: https://brahmkuty-acupressure-center.caffeine.xyz/",
+        "There is also a one-click way to open the same URL in a new tab/window",
+        "All text shown to users is in English"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/siteContent.ts",
+          "operation": "modify",
+          "description": "Add a single source-of-truth constant for the public website URL (https://brahmkuty-acupressure-center.caffeine.xyz/) so header/footer actions reuse the exact same string."
+        },
+        {
+          "path": "frontend/src/components/WebsiteLinkAction.tsx",
+          "operation": "create",
+          "description": "Create a reusable “Website Link” UI action that provides: (1) copy-to-clipboard of the exact URL and (2) open-in-new-tab for the same URL. Use shadcn-ui components (compose only) for consistent styling/interaction where appropriate (e.g., button + menu/dialog). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Wire the new WebsiteLinkAction into the header for both desktop nav and mobile menu layouts, ensuring the visible label is in English and the actions copy/open the exact URL. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add a small English troubleshooting help block in the footer explaining what to do if the Caffeine homepage opens, and repeat the exact website URL for manual copy/open.",
+      "acceptanceCriteria": [
+        "The footer contains a short English help block mentioning the issue “If it opens the Caffeine homepage…” and provides the exact URL: https://brahmkuty-acupressure-center.caffeine.xyz/",
+        "The URL is displayed exactly as provided and is easy to copy (e.g., shown as plain text and/or as a clickable link)",
+        "Footer layout remains responsive and visually consistent with the existing theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TroubleshootingHelpBlock.tsx",
+          "operation": "create",
+          "description": "Create a compact footer help block (English) that explicitly mentions: “If it opens the Caffeine homepage…” and displays the exact URL (https://brahmkuty-acupressure-center.caffeine.xyz/) in an easy-to-copy form (plain text and/or link), optionally reusing WebsiteLinkAction behaviors for copy/open. Use shadcn-ui components (compose only) if needed for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Insert the TroubleshootingHelpBlock into the footer layout while keeping the design responsive and consistent with the existing theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/content/siteContent.ts",
+          "operation": "modify",
+          "description": "Reference the same single source-of-truth website URL used by the header so the footer repeats the exact URL string without divergence."
+        }
+      ]
+    }
+  ]
 }

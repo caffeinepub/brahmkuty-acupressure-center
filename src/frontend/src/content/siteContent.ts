@@ -1,6 +1,7 @@
 export const siteContent = {
   businessName: "Brahmkuty Acupressure Center",
   tagline: "Natural Wellness Through Traditional Healing",
+  websiteUrl: "https://brahmkuty-acupressure-center.caffeine.xyz/",
   contact: {
     owner: "Anirudh Sharma",
     email: "Sharmaanirudh523@gmail.com",
@@ -36,4 +37,3 @@ export const siteContent = {
     }
   ]
 };
-
