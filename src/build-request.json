@@ -1,0 +1,30 @@
+{
+  "kind": "build_request",
+  "title": "No additional changes requested (therapy image already added)",
+  "priority": "normal",
+  "requirements": [],
+  "constraints": [
+    "Do not modify files under frontend/src/components/ui (read-only Shadcn UI components).",
+    "Keep all backend logic in the single Motoko actor (backend/main.mo); add backend/migration.mo only if an upgrade requires state migration.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding additional therapy/wellness images beyond the already-generated and displayed image.",
+    "Changing existing contact details, owner name, or business identity content.",
+    "Adding new backend services, databases, or third-party integrations beyond the current Internet Computer canister and Internet Identity setup."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

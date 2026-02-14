@@ -1,0 +1,42 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T20:31:52.863Z",
+  "summary": "BuildRequest specifies no new requirements or changes, but the diff modifies backend logic and project state metadata, introducing new features not requested.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Added authorization/access-control mixin and permission checks for reading/saving user profiles and viewing appointment requests.",
+      "reason": "BuildRequest states \"No additional changes requested\" and lists no requirements; authorization changes are new behavior.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Implemented user profile storage APIs (getCallerUserProfile, getUserProfile, saveCallerUserProfile) backed by an in-canister Map.",
+      "reason": "Not requested in the BuildRequest (Requirements: none).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Implemented appointment request submission and admin-only retrieval, with in-canister storage and auto-incrementing request IDs.",
+      "reason": "Not requested in the BuildRequest (also the title indicates therapy image already added and no further work needed).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Modified project_state.json project metadata/version and existing_features listing (content changes not requested).",
+      "reason": "BuildRequest requests no changes; updating project tracking metadata is not specified.",
+      "evidence": [
+        "project_state.json"
+      ]
+    }
+  ],
+  "confidence": 0.84,
+  "changed_files": [
+    "backend/main.mo",
+    "project_state.json"
+  ]
+}

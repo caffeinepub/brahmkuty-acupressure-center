@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Build a professional business website for Brahmkuty Acupressure Center with provided contact details (email, phone, address) and owner name.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-professional-multi-section-marketing-website-for-the-business-brahmkuty-acupressure-center-with-clear-navigation-and-responsive-layout-mobile-tablet-desktop",
+      "title": "Create a professional multi-section marketing website for the business “Brahmkuty Acupressure Center” with clear navigation and responsive layout (mobile, tablet, desktop).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-page-that-displays-the-provided-contact-details-exactly-email-sharmaanirudh523-gmail-com-phone-8439243307-address-smilepur-old-ravi-bhavana-office-faridabad-and-owner-name-anirudh-sharma",
+      "title": "Add a Contact section/page that displays the provided contact details exactly: Email: Sharmaanirudh523@gmail.com, Phone: 8439243307, Address: Smilepur old Ravi Bhavana office Faridabad, and Owner name: Anirudh Sharma.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-about-section-page-with-editable-content-blocks-mission-values-practitioner-center-intro-written-in-english-without-adding-unverified-medical-claims-use-safe-general-wellness-wording",
+      "title": "Create an About section/page with editable content blocks (mission/values, practitioner/center intro) written in English, without adding unverified medical claims. Use safe, general wellness wording.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-services-section-page-with-a-clean-editable-list-cards-of-services-suitable-for-an-acupressure-center-use-generic-placeholders-that-the-business-can-customize-later-do-not-invent-specific-treatments-prices",
+      "title": "Create a Services section/page with a clean, editable list/cards of services suitable for an acupressure center. Use generic placeholders that the business can customize later (do not invent specific treatments/prices).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-professional-visual-theme-across-the-site-colors-typography-spacing-components-choose-a-distinct-style-appropriate-for-a-wellness-acupressure-center-and-enforce-it-consistently-do-not-use-a-blue-purple-primary-palette",
+      "title": "Apply a cohesive, professional visual theme across the site (colors, typography, spacing, components). Choose a distinct style appropriate for a wellness/acupressure center and enforce it consistently. Do not use a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-footer-on-all-pages-sections-containing-the-business-name-and-the-provided-contact-details-email-phone-address-in-english",
+      "title": "Add a footer on all pages/sections containing the business name and the provided contact details (email, phone, address) in English.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-images-to-the-project-as-static-assets-under-frontend-public-assets-generated-and-use-them-in-the-ui-e-g-hero-banner-and-logo",
+      "title": "Add the required generated images to the project as static assets under frontend/public/assets/generated and use them in the UI (e.g., hero/banner and logo).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-appointments-section-to-the-single-page-site-that-lets-visitors-submit-an-appointment-request-via-a-form",
+      "title": "Add an “Appointments” section to the single-page site that lets visitors submit an appointment request via a form.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-header-navigation-to-include-an-appointments-nav-item-that-scrolls-to-the-new-appointments-section",
+      "title": "Update the site header navigation to include an “Appointments” nav item that scrolls to the new appointments section.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-authenticated-appointment-requests-admin-view-in-the-frontend-that-lists-submitted-appointment-requests-and-restrict-the-corresponding-backend-list-method-to-an-admin-principal",
+      "title": "Add an authenticated “Appointment Requests” admin view in the frontend that lists submitted appointment requests, and restrict the corresponding backend list method to an admin principal.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-new-therapy-themed-wellness-image-and-add-it-as-a-static-asset-under-frontend-public-assets-generated",
+      "title": "Generate a new therapy-themed wellness image and add it as a static asset under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-to-display-the-newly-added-therapy-themed-image-in-a-prominent-public-section-e-g-within-the-services-or-about-section-with-appropriate-accessible-alt-text-in-english",
+      "title": "Update the frontend to display the newly added therapy-themed image in a prominent public section (e.g., within the Services or About section) with appropriate, accessible alt text in English.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a professional website for Brahmkuty Acupressure Center including contact info (email: Sharmaanirudh523@gmail.com, phone: 8439243307, address: Smilepur old Ravi Bhavana office Faridabad) and owner name (Anirudh Sharma).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add an appointment-booking feature to the Brahmkuty Acupressure Center website.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement backend canister methods to create and store appointment requests in stable state.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add therapy/wellness-themed images to the website to make it more inviting (place in appropriate public sections such as hero/services/about).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Brahmkuty Acupressure Center",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
