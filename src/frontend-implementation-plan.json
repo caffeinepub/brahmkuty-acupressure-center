@@ -1,88 +1,44 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Restore published app access and add in-site “copy/open website link” help",
+  "title": "Add maps directions links for business address (Contact + Footer)",
   "requirements": [
     {
-      "id": "REQ-14",
-      "summary": "Harden the frontend build’s root-document and static assets so the deployed site consistently loads the Brahmkuty Acupressure Center React UI at the custom caffeine.xyz domain (including after hard refresh).",
+      "id": "REQ-21",
+      "summary": "Make the Contact section address clickable and add a clear English directions action that opens maps navigation for the exact address text in a new tab.",
       "acceptanceCriteria": [
-        "Visiting https://brahmkuty-acupressure-center.caffeine.xyz/ in a fresh browser session loads the Brahmkuty Acupressure Center React app UI (header + hero section), not the generic Caffeine homepage",
-        "The site remains accessible after a hard refresh (no intermittent fallback to the Caffeine homepage)"
+        "In the Contact section (id=\"contact\"), the address is presented with a clickable link and/or a clearly labeled action in English (e.g., \"Get Directions\").",
+        "Clicking the address/directions action opens a maps URL that includes the full address text \"Smilepur old Ravi Bhavana office Faridabad\" (URL-encoded as needed).",
+        "The visible address text remains exactly: \"Smilepur old Ravi Bhavana office Faridabad\" (no spelling/case changes).",
+        "The external link uses target=\"_blank\" and rel=\"noopener noreferrer\" for safety.",
+        "The feature works on both desktop and mobile layouts."
       ],
       "file_operations": [
         {
-          "path": "frontend/index.html",
+          "path": "frontend/src/utils/maps.ts",
+          "operation": "create",
+          "description": "Add a small utility to generate a maps navigation/search URL from a provided address string using URL encoding (no third-party API keys), suitable for opening in a new tab/window."
+        },
+        {
+          "path": "frontend/src/sections/ContactSection.tsx",
           "operation": "modify",
-          "description": "Add/confirm root-document hints for stable deployment at the custom caffeine.xyz domain (e.g., ensure correct base/root metadata so asset URLs and initial document resolve consistently on refresh)."
-        },
-        {
-          "path": "frontend/public/assets/generated/brahmkuty-logo.dim_512x512.png",
-          "operation": "create",
-          "description": "Add the generated logo asset at the exact path referenced by the UI so the header can always render its branding image."
-        },
-        {
-          "path": "frontend/public/assets/generated/brahmkuty-hero.dim_1600x900.png",
-          "operation": "create",
-          "description": "Add the generated hero background asset at the exact path referenced by the UI so the hero section can always render on initial load."
-        },
-        {
-          "path": "frontend/public/assets/generated/brahmkuty-therapy.dim_1400x900.png",
-          "operation": "create",
-          "description": "Add the generated therapy image asset at the exact path referenced by the UI so dependent sections can render consistently."
+          "description": "Update the Address row in the Contact section (id=\"contact\") to keep rendering the address text exactly as-is while making it clickable and adding a clearly labeled English action (e.g., \"Get Directions\") that opens the generated maps URL in a new tab with rel=\"noopener noreferrer\"; use the shared maps URL utility."
         }
       ]
     },
     {
-      "id": "REQ-15",
-      "summary": "Add a clearly labeled “Website Link” header action that lets users copy and open the exact site URL in English on both desktop and mobile.",
+      "id": "REQ-22",
+      "summary": "Add the same maps directions behavior for the address displayed in the site footer while keeping the visible address text unchanged.",
       "acceptanceCriteria": [
-        "The header includes a visible action labeled in English (e.g., “Website Link”) on desktop and mobile layouts",
-        "Clicking the action offers at least one way to copy the exact URL text: https://brahmkuty-acupressure-center.caffeine.xyz/",
-        "There is also a one-click way to open the same URL in a new tab/window",
-        "All text shown to users is in English"
+        "In the footer contact info block, the address has a clickable link and/or a clearly labeled action in English (e.g., \"Get Directions\").",
+        "Clicking the footer address/directions action opens the same maps navigation link to \"Smilepur old Ravi Bhavana office Faridabad\".",
+        "The visible footer address text remains exactly: \"Smilepur old Ravi Bhavana office Faridavana office Faridabad\"."
       ],
       "file_operations": [
-        {
-          "path": "frontend/src/content/siteContent.ts",
-          "operation": "modify",
-          "description": "Add a single source-of-truth constant for the public website URL (https://brahmkuty-acupressure-center.caffeine.xyz/) so header/footer actions reuse the exact same string."
-        },
-        {
-          "path": "frontend/src/components/WebsiteLinkAction.tsx",
-          "operation": "create",
-          "description": "Create a reusable “Website Link” UI action that provides: (1) copy-to-clipboard of the exact URL and (2) open-in-new-tab for the same URL. Use shadcn-ui components (compose only) for consistent styling/interaction where appropriate (e.g., button + menu/dialog). Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/SiteHeader.tsx",
-          "operation": "modify",
-          "description": "Wire the new WebsiteLinkAction into the header for both desktop nav and mobile menu layouts, ensuring the visible label is in English and the actions copy/open the exact URL. Verify the component's usage instructions before implementing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-16",
-      "summary": "Add a small English troubleshooting help block in the footer explaining what to do if the Caffeine homepage opens, and repeat the exact website URL for manual copy/open.",
-      "acceptanceCriteria": [
-        "The footer contains a short English help block mentioning the issue “If it opens the Caffeine homepage…” and provides the exact URL: https://brahmkuty-acupressure-center.caffeine.xyz/",
-        "The URL is displayed exactly as provided and is easy to copy (e.g., shown as plain text and/or as a clickable link)",
-        "Footer layout remains responsive and visually consistent with the existing theme"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/TroubleshootingHelpBlock.tsx",
-          "operation": "create",
-          "description": "Create a compact footer help block (English) that explicitly mentions: “If it opens the Caffeine homepage…” and displays the exact URL (https://brahmkuty-acupressure-center.caffeine.xyz/) in an easy-to-copy form (plain text and/or link), optionally reusing WebsiteLinkAction behaviors for copy/open. Use shadcn-ui components (compose only) if needed for consistent UI. Verify the component's usage instructions before implementing."
-        },
         {
           "path": "frontend/src/components/SiteFooter.tsx",
           "operation": "modify",
-          "description": "Insert the TroubleshootingHelpBlock into the footer layout while keeping the design responsive and consistent with the existing theme. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/content/siteContent.ts",
-          "operation": "modify",
-          "description": "Reference the same single source-of-truth website URL used by the header so the footer repeats the exact URL string without divergence."
+          "description": "Update the footer contact info Address display to keep rendering the address text exactly as currently shown while making it clickable and/or adding a clearly labeled English \"Get Directions\" action that opens the same generated maps URL (using the shared maps URL utility) in a new tab with rel=\"noopener noreferrer\"."
         }
       ]
     }

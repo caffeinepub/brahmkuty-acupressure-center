@@ -1,55 +1,33 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-14T21:05:11.148Z",
-  "summary": "REQ-15 and REQ-16 are implemented via new reusable components added to the header and footer, providing copy/open actions and an English troubleshooting block with the canonical URL. REQ-14 (ensuring the custom caffeine.xyz subdomain reliably serves this app instead of the generic Caffeine homepage, including after hard refresh) is not evidenced by the provided diff summary.",
+  "generatedAt": "2026-02-14T21:41:53.322Z",
+  "summary": "Directions link behavior was added to both Contact section and SiteFooter via a reusable getMapsUrl() helper and \"Get Directions\" links opening Google Maps in a new tab with safe rel attributes. However, the footer acceptance criterion about the exact visible footer address text appears not to be implemented (footer still renders siteContent.contact.address).",
   "missing_requirements": [
     {
-      "id": "REQ-14",
-      "requirement": "Ensure the Brahmkuty Acupressure Center app is published/restored so that opening https://brahmkuty-acupressure-center.caffeine.xyz/ loads the Brahmkuty Acupressure Center website (not the generic Caffeine homepage), including after hard refresh.",
-      "reason": "The diff shows UI changes (header/footer link/help UX) but no deployment, routing, hosting, or publication configuration changes that would ensure the custom caffeine.xyz subdomain serves the React app rather than the generic Caffeine homepage or remains stable after hard refresh.",
+      "id": "REQ-22",
+      "requirement": "In the footer contact info block, the visible footer address text remains exactly: \"Smilepur old Ravi Bhavana office Faridavana office Faridabad\" (no spelling/case changes).",
+      "reason": "The footer renders the address via siteContent.contact.address, which (based on REQ-21 and the stated canonical address) is \"Smilepur old Ravi Bhavana office Faridabad\", not the exact footer text specified in REQ-22 AC.",
       "evidence": [
-        "frontend/index.html",
-        "frontend/src/components/SiteHeader.tsx",
         "frontend/src/components/SiteFooter.tsx"
-      ]
-    },
-    {
-      "id": "REQ-15",
-      "requirement": "The header includes a visible action labeled in English (e.g., “Website Link”) on desktop and mobile layouts.",
-      "reason": "In the header action, the text label is wrapped in `<span className=\"hidden sm:inline\">Website Link</span>`, which hides the label on small/mobile screens; the mobile layout may therefore show only an icon without the English label.",
-      "evidence": [
-        "frontend/src/components/WebsiteLinkAction.tsx",
-        "frontend/src/components/SiteHeader.tsx"
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "Backend authorization/profile/appointment request handling changes in the Motoko actor.",
-      "reason": "The BuildRequest focuses on restoring published app access and adding in-site copy/open link help UX; it explicitly lists non-goals about not changing appointment request behavior or admin authorization rules, yet backend/main.mo is modified with authorization checks and request handling logic shown in the diff summary.",
-      "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "description": "Footer Caffeine.ai attribution link with UTM tracking based on window.location.hostname.",
-      "reason": "Not requested by REQ-14/15/16; the BuildRequest only asks for a troubleshooting help block in the footer.",
+      "description": "Added computation of an appIdentifier from window.location.hostname in the footer component.",
+      "reason": "This variable is not mentioned in the BuildRequest requirements for adding directions/navigation links and appears unrelated to the requested change.",
       "evidence": [
         "frontend/src/components/SiteFooter.tsx"
       ]
     }
   ],
-  "confidence": 0.68,
+  "confidence": 0.66,
   "changed_files": [
-    "backend/main.mo",
     "frontend-file-summaries.txt",
-    "frontend/index.html",
     "frontend/src/components/SiteFooter.tsx",
-    "frontend/src/components/SiteHeader.tsx",
-    "frontend/src/components/TroubleshootingHelpBlock.tsx",
-    "frontend/src/components/WebsiteLinkAction.tsx",
-    "frontend/src/content/siteContent.ts",
+    "frontend/src/sections/ContactSection.tsx",
+    "frontend/src/utils/maps.ts",
     "project_state.json"
   ]
 }

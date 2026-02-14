@@ -1,7 +1,10 @@
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Navigation } from 'lucide-react';
 import { siteContent } from '../content/siteContent';
+import { getMapsUrl } from '../utils/maps';
 
 export function ContactSection() {
+  const mapsUrl = getMapsUrl(siteContent.contact.address);
+
   return (
     <section id="contact" className="py-20 md:py-28 bg-muted/20">
       <div className="container">
@@ -52,9 +55,18 @@ export function ContactSection() {
                       <div className="p-2 rounded-lg bg-primary/10">
                         <MapPin className="h-5 w-5 text-primary" />
                       </div>
-                      <div>
+                      <div className="flex-1">
                         <p className="text-sm font-medium text-foreground mb-1">Address</p>
-                        <p className="text-sm">{siteContent.contact.address}</p>
+                        <p className="text-sm mb-2">{siteContent.contact.address}</p>
+                        <a
+                          href={mapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors font-medium"
+                        >
+                          <Navigation className="h-4 w-4" />
+                          Get Directions
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -96,4 +108,3 @@ export function ContactSection() {
     </section>
   );
 }
-

@@ -1,18 +1,50 @@
-import { useGetAppointmentRequests } from '../hooks/useQueries';
+import { useGetAppointmentRequests, useIsCallerAdmin } from '../hooks/useQueries';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ShieldAlert, Calendar, Phone, User, MessageSquare, Loader2 } from 'lucide-react';
+import { Calendar, Phone, User, MessageSquare } from 'lucide-react';
+import { AdminAccessHelp } from '../components/AdminAccessHelp';
 
 export function AppointmentRequestsAdminSection() {
   const { identity } = useInternetIdentity();
-  const { data: requests, isLoading, error } = useGetAppointmentRequests();
+  const { data: isAdmin, isLoading: isAdminLoading } = useIsCallerAdmin();
+  const { data: requests, isLoading: requestsLoading, error } = useGetAppointmentRequests();
 
   const isAuthenticated = !!identity;
 
+  // Don't render anything for unauthenticated users
   if (!isAuthenticated) {
+    return null;
+  }
+
+  // Show loading state while checking admin status
+  if (isAdminLoading) {
+    return (
+      <section className="py-16 bg-background">
+        <div className="container max-w-6xl">
+          <div className="space-y-4">
+            <Skeleton className="h-12 w-full" />
+            <Skeleton className="h-12 w-full" />
+            <Skeleton className="h-12 w-full" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Show help UI for non-admin authenticated users
+  if (isAuthenticated && isAdmin === false) {
+    return (
+      <section className="py-16 bg-background">
+        <AdminAccessHelp canBootstrap={false} />
+      </section>
+    );
+  }
+
+  // Only render admin section for admins
+  if (!isAdmin) {
     return null;
   }
 
@@ -34,7 +66,7 @@ export function AppointmentRequestsAdminSection() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {isLoading && (
+            {requestsLoading && (
               <div className="space-y-4">
                 <Skeleton className="h-12 w-full" />
                 <Skeleton className="h-12 w-full" />
@@ -44,15 +76,14 @@ export function AppointmentRequestsAdminSection() {
 
             {error && (
               <Alert variant="destructive">
-                <ShieldAlert className="h-4 w-4" />
-                <AlertTitle>Access Denied</AlertTitle>
+                <AlertTitle>Error Loading Requests</AlertTitle>
                 <AlertDescription>
-                  You do not have permission to view appointment requests. Only administrators can access this section.
+                  There was an error loading appointment requests. Please try again later.
                 </AlertDescription>
               </Alert>
             )}
 
-            {!isLoading && !error && requests && requests.length === 0 && (
+            {!requestsLoading && !error && requests && requests.length === 0 && (
               <Alert>
                 <Calendar className="h-4 w-4" />
                 <AlertTitle>No Appointment Requests</AlertTitle>
@@ -62,7 +93,7 @@ export function AppointmentRequestsAdminSection() {
               </Alert>
             )}
 
-            {!isLoading && !error && requests && requests.length > 0 && (
+            {!requestsLoading && !error && requests && requests.length > 0 && (
               <div className="rounded-md border">
                 <Table>
                   <TableHeader>

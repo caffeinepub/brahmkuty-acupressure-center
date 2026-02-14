@@ -1,71 +1,54 @@
 {
   "kind": "build_request",
-  "title": "Restore published app access and add in-site “copy/open website link” help",
-  "priority": "high",
+  "title": "Add directions/navigation link for the business address",
+  "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-14",
-      "text": "Ensure the Brahmkuty Acupressure Center app is published/restored so that opening https://brahmkuty-acupressure-center.caffeine.xyz/ loads the Brahmkuty Acupressure Center website (not the generic Caffeine homepage).",
-      "target": "unknown",
-      "source": {
-        "messageIds": [
-          "msg-22"
-        ],
-        "quotes": [
-          "Publish or restore app her with coffin page open"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Visiting https://brahmkuty-acupressure-center.caffeine.xyz/ in a fresh browser session loads the Brahmkuty Acupressure Center React app UI (header + hero section), not the generic Caffeine homepage",
-        "The site remains accessible after a hard refresh (no intermittent fallback to the Caffeine homepage)"
-      ]
-    },
-    {
-      "id": "REQ-15",
-      "text": "Add a clearly labeled “Website Link” action in the site header that helps visitors open/copy the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ (user-facing text must be in English).",
+      "id": "REQ-21",
+      "text": "Make the business address in the Contact section clickable and provide a clear directions action that opens navigation to the exact address \"Smilepur old Ravi Bhavana office Faridabad\" in a maps app/service (e.g., Google Maps) in a new tab/window. Keep displaying the address text exactly as-is.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-22"
+          "msg-user-latest"
         ],
         "quotes": [
-          "Publish or restore app her with coffin page open"
+          "Put navigation  also on address"
         ]
       },
       "acceptanceCriteria": [
-        "The header includes a visible action labeled in English (e.g., “Website Link”) on desktop and mobile layouts",
-        "Clicking the action offers at least one way to copy the exact URL text: https://brahmkuty-acupressure-center.caffeine.xyz/",
-        "There is also a one-click way to open the same URL in a new tab/window",
-        "All text shown to users is in English"
+        "In the Contact section (id=\"contact\"), the address is presented with a clickable link and/or a clearly labeled action in English (e.g., \"Get Directions\").",
+        "Clicking the address/directions action opens a maps URL that includes the full address text \"Smilepur old Ravi Bhavana office Faridabad\" (URL-encoded as needed).",
+        "The visible address text remains exactly: \"Smilepur old Ravi Bhavana office Faridabad\" (no spelling/case changes).",
+        "The external link uses target=\"_blank\" and rel=\"noopener noreferrer\" for safety.",
+        "The feature works on both desktop and mobile layouts."
       ]
     },
     {
-      "id": "REQ-16",
-      "text": "Add a small “Troubleshooting: opens Caffeine homepage?” help block (English) in the footer that explains what to do if the wrong page opens, and repeats the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ for manual copy/open.",
+      "id": "REQ-22",
+      "text": "Add the same directions/navigation behavior for the address shown in the site footer so users can navigate from there as well (while still displaying the exact address text).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-22"
+          "msg-user-latest"
         ],
         "quotes": [
-          "Publish or restore app her with coffin page open"
+          "Put navigation  also on address"
         ]
       },
       "acceptanceCriteria": [
-        "The footer contains a short English help block mentioning the issue “If it opens the Caffeine homepage…” and provides the exact URL: https://brahmkuty-acupressure-center.caffeine.xyz/",
-        "The URL is displayed exactly as provided and is easy to copy (e.g., shown as plain text and/or as a clickable link)",
-        "Footer layout remains responsive and visually consistent with the existing theme"
+        "In the footer contact info block, the address has a clickable link and/or a clearly labeled action in English (e.g., \"Get Directions\").",
+        "Clicking the footer address/directions action opens the same maps navigation link to \"Smilepur old Ravi Bhavana office Faridabad\".",
+        "The visible footer address text remains exactly: \"Smilepur old Ravi Bhavana office Faridavana office Faridabad\"."
       ]
     }
   ],
   "constraints": [
-    "Do not edit any files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything under frontend/src/components/ui (compose instead).",
-    "Keep all backend logic (if any is needed) within the existing single Motoko actor in backend/main.mo; add backend/migration.mo only if state schema changes."
+    "Do not edit any files under frontend/src/components/ui or any other immutable paths listed in SYSTEM_CONTEXT.",
+    "All user-facing text added for this change must be in English."
   ],
   "nonGoals": [
-    "Do not add new site sections beyond link/help UX requested here.",
-    "Do not change existing appointment request behavior or admin authorization rules.",
-    "Do not introduce third-party authentication beyond Internet Identity."
+    "Do not embed an interactive map widget on the page.",
+    "Do not add or require any third-party API keys for maps/navigation."
   ],
   "imageRequirements": {
     "required": [],

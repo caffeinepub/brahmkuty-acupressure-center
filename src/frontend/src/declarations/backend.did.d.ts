@@ -19,6 +19,7 @@ export interface AppointmentRequest {
 export interface AppointmentWithId {
   'id' : bigint,
   'appointment' : AppointmentRequest,
+  'submittedBy' : Principal,
 }
 export interface UserProfile { 'name' : string }
 export type UserRole = { 'admin' : null } |
@@ -30,7 +31,10 @@ export interface _SERVICE {
   'getAppointmentRequests' : ActorMethod<[], Array<AppointmentWithId>>,
   'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
+  'getMyAppointmentRequests' : ActorMethod<[], Array<AppointmentWithId>>,
   'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
+  'initialize' : ActorMethod<[string, string], undefined>,
+  'isAdmin' : ActorMethod<[], boolean>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
   'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
   'submitAppointmentRequest' : ActorMethod<[AppointmentRequest], undefined>,

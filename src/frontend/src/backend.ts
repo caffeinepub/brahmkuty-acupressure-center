@@ -98,6 +98,7 @@ export interface AppointmentRequest {
 export interface AppointmentWithId {
     id: bigint;
     appointment: AppointmentRequest;
+    submittedBy: Principal;
 }
 export interface UserProfile {
     name: string;
@@ -113,7 +114,10 @@ export interface backendInterface {
     getAppointmentRequests(): Promise<Array<AppointmentWithId>>;
     getCallerUserProfile(): Promise<UserProfile | null>;
     getCallerUserRole(): Promise<UserRole>;
+    getMyAppointmentRequests(): Promise<Array<AppointmentWithId>>;
     getUserProfile(user: Principal): Promise<UserProfile | null>;
+    initialize(adminToken: string, userProvidedToken: string): Promise<void>;
+    isAdmin(): Promise<boolean>;
     isCallerAdmin(): Promise<boolean>;
     saveCallerUserProfile(profile: UserProfile): Promise<void>;
     submitAppointmentRequest(request: AppointmentRequest): Promise<void>;
@@ -191,6 +195,20 @@ export class Backend implements backendInterface {
             return from_candid_UserRole_n4(this._uploadFile, this._downloadFile, result);
         }
     }
+    async getMyAppointmentRequests(): Promise<Array<AppointmentWithId>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getMyAppointmentRequests();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getMyAppointmentRequests();
+            return result;
+        }
+    }
     async getUserProfile(arg0: Principal): Promise<UserProfile | null> {
         if (this.processError) {
             try {
@@ -203,6 +221,34 @@ export class Backend implements backendInterface {
         } else {
             const result = await this.actor.getUserProfile(arg0);
             return from_candid_opt_n3(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async initialize(arg0: string, arg1: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.initialize(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.initialize(arg0, arg1);
+            return result;
+        }
+    }
+    async isAdmin(): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.isAdmin();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.isAdmin();
+            return result;
         }
     }
     async isCallerAdmin(): Promise<boolean> {

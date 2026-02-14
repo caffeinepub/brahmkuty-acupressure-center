@@ -1,11 +1,10 @@
 # Specification
 
 ## Summary
-**Goal:** Restore access to the published Brahmkuty Acupressure Center site at its caffeine.xyz URL and add clear in-site tools/help to copy or open the correct website link.
+**Goal:** Make the business address clickable and provide a clear “Get Directions” action that opens navigation to the exact address text in a maps service.
 
 **Planned changes:**
-- Fix deployment/publishing/routing so https://brahmkuty-acupressure-center.caffeine.xyz/ reliably loads the Brahmkuty Acupressure Center React app (not the generic Caffeine homepage), including after hard refresh.
-- Add a clearly labeled English “Website Link” action in the header (desktop + mobile) that lets visitors copy the exact URL and open it in a new tab/window.
-- Add an English footer troubleshooting help block (“If it opens the Caffeine homepage…”) that repeats and surfaces the exact URL for easy manual copy/open while keeping the footer responsive and consistent with the current theme.
+- Update the Contact section (id="contact") to keep displaying the address exactly as-is while adding a clickable link and/or a clearly labeled English action (e.g., “Get Directions”) that opens a maps URL for “Smilepur old Ravi Bhavana office Faridabad” in a new tab/window with safe link attributes.
+- Update the site footer address to include the same directions/navigation behavior, while keeping the visible footer address text exactly as currently shown.
 
-**User-visible outcome:** Visiting the site URL consistently shows the Brahmkuty Acupressure Center website, and users can easily copy or open the exact website link from the header and see troubleshooting guidance with the same URL in the footer.
+**User-visible outcome:** Users can click the address or a “Get Directions” action in both the Contact section and the footer to open navigation to “Smilepur old Ravi Bhavana office Faridabad” in a new tab/window on desktop and mobile.

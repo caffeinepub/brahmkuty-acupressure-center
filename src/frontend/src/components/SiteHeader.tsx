@@ -4,12 +4,15 @@ import { siteContent } from '../content/siteContent';
 import { LoginButton } from './LoginButton';
 import { WebsiteLinkAction } from './WebsiteLinkAction';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
+import { useIsCallerAdmin } from '../hooks/useQueries';
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { identity } = useInternetIdentity();
+  const { data: isAdmin, isLoading: isAdminLoading } = useIsCallerAdmin();
 
   const isAuthenticated = !!identity;
+  const showAdminNav = isAuthenticated && isAdmin === true && !isAdminLoading;
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -27,8 +30,8 @@ export function SiteHeader() {
     { label: 'Contact', id: 'contact' },
   ];
 
-  // Add admin nav item only when authenticated
-  const allNavItems = isAuthenticated
+  // Add admin nav item only when authenticated AND admin
+  const allNavItems = showAdminNav
     ? [...navItems, { label: 'Appointment Requests', id: 'admin-appointments' }]
     : navItems;
 

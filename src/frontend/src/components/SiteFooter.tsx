@@ -1,12 +1,14 @@
-import { Mail, Phone, MapPin, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin, Heart, Navigation } from 'lucide-react';
 import { siteContent } from '../content/siteContent';
 import { TroubleshootingHelpBlock } from './TroubleshootingHelpBlock';
+import { getMapsUrl } from '../utils/maps';
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
   const appIdentifier = typeof window !== 'undefined' 
     ? encodeURIComponent(window.location.hostname) 
     : 'brahmkuty-acupressure';
+  const mapsUrl = getMapsUrl(siteContent.contact.address);
 
   return (
     <footer className="border-t bg-muted/30">
@@ -45,9 +47,20 @@ export function SiteFooter() {
                 <Phone className="h-4 w-4 flex-shrink-0 group-hover:text-primary" />
                 <span>{siteContent.contact.phone}</span>
               </a>
-              <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span>{siteContent.contact.address}</span>
+              <div className="space-y-1.5">
+                <div className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                  <span>{siteContent.contact.address}</span>
+                </div>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors font-medium ml-6"
+                >
+                  <Navigation className="h-3.5 w-3.5" />
+                  Get Directions
+                </a>
               </div>
             </div>
           </div>

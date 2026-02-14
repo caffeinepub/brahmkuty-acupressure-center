@@ -1,73 +1,49 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-14T21:05:11.151Z",
+  "generatedAt": "2026-02-14T21:41:53.325Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 3,
+    "total": 2,
+    "implemented": 2,
     "items": [
       {
-        "id": "REQ-14",
-        "summary": "Ensure the Brahmkuty Acupressure Center app is published/restored so that opening https://brahmkuty-acupressure-center.caffeine.xyz/ loads the Brahmkuty Acupressure Center website (not the generic Caffeine homepage).",
+        "id": "REQ-21",
+        "summary": "Make the business address in the Contact section clickable and provide a clear directions action that opens navigation to the exact address \"Smilepur old Ravi Bhavana office Faridabad\" in a maps app/service (e.g., Google Maps) in a new tab/window. Keep displaying the address text exactly as-is.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/index.html",
-          "frontend/public/assets/generated/brahmkuty-logo.dim_512x512.png",
-          "frontend/public/assets/generated/brahmkuty-hero.dim_1600x900.png",
-          "frontend/public/assets/generated/brahmkuty-therapy.dim_1400x900.png"
+          "frontend/src/utils/maps.ts",
+          "frontend/src/sections/ContactSection.tsx"
         ],
         "matchedFiles": [
-          "frontend/index.html"
+          "frontend/src/utils/maps.ts",
+          "frontend/src/sections/ContactSection.tsx"
         ]
       },
       {
-        "id": "REQ-15",
-        "summary": "Add a clearly labeled “Website Link” action in the site header that helps visitors open/copy the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ (user-facing text must be in English).",
+        "id": "REQ-22",
+        "summary": "Add the same directions/navigation behavior for the address shown in the site footer so users can navigate from there as well (while still displaying the exact address text).",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/content/siteContent.ts",
-          "frontend/src/components/WebsiteLinkAction.tsx",
-          "frontend/src/components/SiteHeader.tsx"
+          "frontend/src/components/SiteFooter.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/content/siteContent.ts",
-          "frontend/src/components/WebsiteLinkAction.tsx",
-          "frontend/src/components/SiteHeader.tsx"
-        ]
-      },
-      {
-        "id": "REQ-16",
-        "summary": "Add a small “Troubleshooting: opens Caffeine homepage?” help block (English) in the footer that explains what to do if the wrong page opens, and repeats the exact website URL: https://brahmkuty-acupressure-center.caffeine.xyz/ for manual copy/open.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/TroubleshootingHelpBlock.tsx",
-          "frontend/src/components/SiteFooter.tsx",
-          "frontend/src/content/siteContent.ts"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/TroubleshootingHelpBlock.tsx",
-          "frontend/src/components/SiteFooter.tsx",
-          "frontend/src/content/siteContent.ts"
+          "frontend/src/components/SiteFooter.tsx"
         ]
       }
     ]
   },
   "changedFiles": [
-    "backend/main.mo",
     "build-request.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/index.html",
     "frontend/src/components/SiteFooter.tsx",
-    "frontend/src/components/SiteHeader.tsx",
-    "frontend/src/components/TroubleshootingHelpBlock.tsx",
-    "frontend/src/components/WebsiteLinkAction.tsx",
-    "frontend/src/content/siteContent.ts",
+    "frontend/src/sections/ContactSection.tsx",
+    "frontend/src/utils/maps.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

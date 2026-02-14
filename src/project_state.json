@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 11,
+  "projectStateVersion": 19,
   "summary": "Build a professional business website for Brahmkuty Acupressure Center with provided contact details (email, phone, address) and owner name.",
   "architectural_notes": [],
   "known_issues": [
-    "Users report the deployed site link sometimes opens the Caffeine homepage instead of the Brahmkuty Acupressure Center website; may require publish/restore or deployment/link verification."
+    "User reports they do not have access to view appointments / appointment requests (admin view access/authentication may be missing or misconfigured)."
   ],
   "isFixRequest": true,
   "existing_features": [
@@ -127,6 +127,38 @@
         "REQ-16"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-to-show-the-appointment-requests-navigation-item-and-the-appointment-requests-admin-section-only-to-authenticated-users-who-are-administrators-not-merely-logged-in",
+      "title": "Update the frontend to show the “Appointment Requests” navigation item and the Appointment Requests admin section only to authenticated users who are administrators (not merely logged in).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-access-help-ui-english-that-appears-for-logged-in-non-admin-users-explaining-that-they-are-signed-in-but-not-an-administrator-and-providing-a-clear-next-step-to-get-access-via-the-new-one-time-admin-bootstrap-action-when-available",
+      "title": "Add an admin access help UI (English) that appears for logged-in non-admin users, explaining that they are signed in but not an administrator and providing a clear next step to get access via the new one-time admin bootstrap action when available.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-business-address-in-the-contact-section-clickable-and-provide-a-clear-directions-action-that-opens-navigation-to-the-exact-address-smilepur-old-ravi-bhavana-office-faridabad-in-a-maps-app-service-e-g-google-maps-in-a-new-tab-window-keep-displaying-the-address-text-exactly-as-is",
+      "title": "Make the business address in the Contact section clickable and provide a clear directions action that opens navigation to the exact address \"Smilepur old Ravi Bhavana office Faridabad\" in a maps app/service (e.g., Google Maps) in a new tab/window. Keep displaying the address text exactly as-is.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-same-directions-navigation-behavior-for-the-address-shown-in-the-site-footer-so-users-can-navigate-from-there-as-well-while-still-displaying-the-exact-address-text",
+      "title": "Add the same directions/navigation behavior for the address shown in the site footer so users can navigate from there as well (while still displaying the exact address text).",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -153,6 +185,28 @@
     {
       "id": "AR-6",
       "summary": "Add therapy/wellness-themed images to the website to make it more inviting (place in appropriate public sections such as hero/services/about).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a backend query method that lets the frontend determine whether the current authenticated caller is an administrator, without exposing any sensitive admin list details.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add a safe admin bootstrapping path so the business owner can obtain admin access to view appointment requests when no admin has been configured yet.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add a navigation/directions link for the business address in the Contact section (e.g., open in Google Maps) so users can navigate to the location.",
       "reqIds": [],
       "status": "pending"
     }

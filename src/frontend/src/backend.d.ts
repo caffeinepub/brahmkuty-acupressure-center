@@ -16,6 +16,7 @@ export interface AppointmentRequest {
 export interface AppointmentWithId {
     id: bigint;
     appointment: AppointmentRequest;
+    submittedBy: Principal;
 }
 export interface UserProfile {
     name: string;
@@ -30,7 +31,10 @@ export interface backendInterface {
     getAppointmentRequests(): Promise<Array<AppointmentWithId>>;
     getCallerUserProfile(): Promise<UserProfile | null>;
     getCallerUserRole(): Promise<UserRole>;
+    getMyAppointmentRequests(): Promise<Array<AppointmentWithId>>;
     getUserProfile(user: Principal): Promise<UserProfile | null>;
+    initialize(adminToken: string, userProvidedToken: string): Promise<void>;
+    isAdmin(): Promise<boolean>;
     isCallerAdmin(): Promise<boolean>;
     saveCallerUserProfile(profile: UserProfile): Promise<void>;
     submitAppointmentRequest(request: AppointmentRequest): Promise<void>;

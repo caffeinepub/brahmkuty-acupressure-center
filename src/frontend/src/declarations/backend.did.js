@@ -22,6 +22,7 @@ export const AppointmentRequest = IDL.Record({
 export const AppointmentWithId = IDL.Record({
   'id' : IDL.Nat,
   'appointment' : AppointmentRequest,
+  'submittedBy' : IDL.Principal,
 });
 export const UserProfile = IDL.Record({ 'name' : IDL.Text });
 
@@ -35,11 +36,18 @@ export const idlService = IDL.Service({
     ),
   'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+  'getMyAppointmentRequests' : IDL.Func(
+      [],
+      [IDL.Vec(AppointmentWithId)],
+      ['query'],
+    ),
   'getUserProfile' : IDL.Func(
       [IDL.Principal],
       [IDL.Opt(UserProfile)],
       ['query'],
     ),
+  'initialize' : IDL.Func([IDL.Text, IDL.Text], [], []),
+  'isAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
   'submitAppointmentRequest' : IDL.Func([AppointmentRequest], [], []),
@@ -62,6 +70,7 @@ export const idlFactory = ({ IDL }) => {
   const AppointmentWithId = IDL.Record({
     'id' : IDL.Nat,
     'appointment' : AppointmentRequest,
+    'submittedBy' : IDL.Principal,
   });
   const UserProfile = IDL.Record({ 'name' : IDL.Text });
   
@@ -75,11 +84,18 @@ export const idlFactory = ({ IDL }) => {
       ),
     'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+    'getMyAppointmentRequests' : IDL.Func(
+        [],
+        [IDL.Vec(AppointmentWithId)],
+        ['query'],
+      ),
     'getUserProfile' : IDL.Func(
         [IDL.Principal],
         [IDL.Opt(UserProfile)],
         ['query'],
       ),
+    'initialize' : IDL.Func([IDL.Text, IDL.Text], [], []),
+    'isAdmin' : IDL.Func([], [IDL.Bool], ['query']),
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
     'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
     'submitAppointmentRequest' : IDL.Func([AppointmentRequest], [], []),
